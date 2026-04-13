@@ -1,0 +1,21 @@
+# Runs MongoDB in a container so you don't have to install Mongo on your machine.
+#
+# Run it with:    docker compose up -d
+# Stop it with:   docker compose down
+# See logs:       docker compose logs -f mongo
+#
+# We use host port 27018 (instead of the default 27017) so this can run
+# alongside the WhisprClone mongo container without a port clash.
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: code-roast-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017" # host:container — host port 27018 maps to mongo's default 27017 inside
+    volumes:
+      - code_roast_mongo_data:/data/db # named volume so data survives restarts
+
+volumes:
+  code_roast_mongo_data:

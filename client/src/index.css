@@ -1,0 +1,4 @@
+/* Tailwind injects all its utility classes here. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
